@@ -8,6 +8,6 @@ class UsersConfig(AppConfig):
 
     def ready(self):
         try:
-            import cheese.users.signals  # noqa F401
+            import cheese.users.signals  # ruff: ignore[unused-import] F401
         except ImportError:
             pass

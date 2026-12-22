@@ -1,4 +1,4 @@
-from .base import *  # noqa
+from .base import *  # ruff: ignore[star-import]
 from .base import env
 
 # import socket  # Comment out if not using debug_toolbar
@@ -36,7 +36,7 @@ EMAIL_BACKEND = env(
 # WhiteNoise
 # ------------------------------------------------------------------------------
 # http://whitenoise.evans.io/en/latest/django.html#using-whitenoise-in-development
-INSTALLED_APPS = ["whitenoise.runserver_nostatic"] + INSTALLED_APPS  # noqa: F405
+INSTALLED_APPS = ["whitenoise.runserver_nostatic"] + INSTALLED_APPS  # ruff: ignore[possibly-undefined-name-with-star-import]
 
 # django-debug-toolbar
 # ------------------------------------------------------------------------------

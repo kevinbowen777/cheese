@@ -102,7 +102,7 @@ def test_cheese_create_form_valid(rf, admin_user):
     }
     request = rf.post(reverse("cheeses:add"), form_data)
     request.user = admin_user
-    response = CheeseCreateView.as_view()(request)  # noqa:F841
+    response = CheeseCreateView.as_view()(request)  # ruff: ignore[unused-variable]
     # Get the cheese based on the name
     cheese = Cheese.objects.get(name="Paski Sir")
     # Test that the cheese matches our form
