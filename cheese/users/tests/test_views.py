@@ -1,6 +1,6 @@
 import pytest
-from django.contrib.messages.middleware import MessageMiddleware  # noqa:F401
-from django.contrib.sessions.middleware import SessionMiddleware  # noqa:F401
+from django.contrib.messages.middleware import MessageMiddleware  # ruff: ignore[unused-import]
+from django.contrib.sessions.middleware import SessionMiddleware  # ruff: ignore[unused-import]
 from django.test import RequestFactory
 from django.urls import reverse
 

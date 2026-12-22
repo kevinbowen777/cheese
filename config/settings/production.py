@@ -1,4 +1,4 @@
-from .base import *  # noqa
+from .base import *  # ruff: ignore[star-import]
 from .base import env
 
 # GENERAL
@@ -10,9 +10,9 @@ ALLOWED_HOSTS = env.list("DJANGO_ALLOWED_HOSTS", default=["cheese.com"])
 
 # DATABASES
 # ------------------------------------------------------------------------------
-DATABASES["default"] = env.db("DATABASE_URL")  # noqa: F405
-DATABASES["default"]["ATOMIC_REQUESTS"] = True  # noqa: F405
-DATABASES["default"]["CONN_MAX_AGE"] = env.int("CONN_MAX_AGE", default=60)  # noqa: F405
+DATABASES["default"] = env.db("DATABASE_URL")  # ruff: ignore[possibly-undefined-name-with-star-import]
+DATABASES["default"]["ATOMIC_REQUESTS"] = True  # ruff: ignore[possibly-undefined-name-with-star-import]
+DATABASES["default"]["CONN_MAX_AGE"] = env.int("CONN_MAX_AGE", default=60)  # ruff: ignore[possibly-undefined-name-with-star-import]
 
 # CACHES
 # ------------------------------------------------------------------------------
@@ -75,7 +75,7 @@ COLLECTFAST_STRATEGY = "collectfast.strategies.filesystem.FileSystemStrategy"
 # TEMPLATES
 # ------------------------------------------------------------------------------
 # https://docs.djangoproject.com/en/dev/ref/settings/#templates
-TEMPLATES[-1]["OPTIONS"]["loaders"] = [  # type: ignore[index] # noqa: F405
+TEMPLATES[-1]["OPTIONS"]["loaders"] = [  # type: ignore[index] # ruff: ignore[possibly-undefined-name-with-star-import]
     (
         "django.template.loaders.cached.Loader",
         [
@@ -105,7 +105,7 @@ ADMIN_URL = env("DJANGO_ADMIN_URL")
 # Anymail (Mailgun)
 # ------------------------------------------------------------------------------
 # https://anymail.readthedocs.io/en/stable/installation/#installing-anymail
-INSTALLED_APPS += ["anymail"]  # noqa: F405
+INSTALLED_APPS += ["anymail"]  # ruff: ignore[possibly-undefined-name-with-star-import]
 EMAIL_BACKEND = "anymail.backends.mailgun.EmailBackend"
 # https://anymail.readthedocs.io/en/stable/installation/#anymail-settings-reference
 ANYMAIL = {
